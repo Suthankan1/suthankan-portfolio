@@ -33,6 +33,116 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "voltgrid",
+    title: "VoltGrid",
+    tagline:
+      "Distributed EV charging network platform built around explicit service boundaries and production-style reliability.",
+    description:
+      "VoltGrid is a learning-focused Charging Station Management System that runs as three independently owned Spring Boot services. It handles OCPP 2.0.1 WebSocket traffic, synchronous gRPC authorization, Kafka event delivery through a transactional outbox, PostgreSQL read models, GraphQL APIs, OpenTelemetry propagation, Testcontainers integration tests, and reproducible Docker Compose execution. The platform was also deployed and runtime-verified on AWS ECS using Terraform before the development environment was intentionally retired to control cost.",
+    category: "Open Source",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Microservices",
+      "Kafka",
+      "gRPC",
+      "PostgreSQL",
+      "Docker",
+      "Terraform",
+      "AWS",
+    ],
+    status: "In Development",
+    featured: true,
+    flagship: true,
+    thumbnail: "/images/projects/voltgrid-cover.webp",
+    githubUrl: "https://github.com/Suthankan1/voltgrid",
+    builtAt: "2026-09",
+    stars: 0,
+    repoMeta: {
+      repo: "Suthankan1/voltgrid",
+      repoId: 1359721202,
+      repositoryDescription:
+        "Distributed EV Charging Network Platform / Charging Station Management System",
+      languageComposition: [
+        { name: "Java", percent: 78.6 },
+        { name: "TypeScript", percent: 14.9 },
+        { name: "HCL", percent: 5.7 },
+        { name: "Other", percent: 0.8 },
+      ],
+    },
+  },
+  {
+    slug: "proofmesh",
+    title: "ProofMesh",
+    tagline:
+      "Runtime governance and execution security platform for autonomous AI agents.",
+    description:
+      "ProofMesh separates policy decisions from protected tool execution. A Spring Boot and Spring Modulith control plane evaluates policy, risk, and human approvals, then issues short-lived ES256 execution grants to a Go gateway. The gateway verifies grants offline, binds them to exact request payloads, blocks replay with PostgreSQL, strips credentials, and fails closed on invalid or unavailable dependencies.",
+    category: "Open Source",
+    stack: [
+      "Java",
+      "Spring Boot",
+      "Spring Modulith",
+      "Go",
+      "PostgreSQL",
+      "Keycloak",
+      "OIDC",
+      "Security",
+    ],
+    status: "In Development",
+    featured: true,
+    flagship: false,
+    thumbnail: "/images/projects/proofmesh-cover.webp",
+    githubUrl: "https://github.com/Suthankan1/proofmesh",
+    builtAt: "2026-08",
+    stars: 0,
+    repoMeta: {
+      repo: "Suthankan1/proofmesh",
+      repoId: 1348743956,
+      repositoryDescription:
+        "Runtime governance and execution security platform for autonomous AI agents.",
+      languageComposition: [
+        { name: "Java", percent: 70.3 },
+        { name: "Go", percent: 25.2 },
+        { name: "PLpgSQL", percent: 1.9 },
+        { name: "TypeScript", percent: 1.9 },
+        { name: "Other", percent: 0.7 },
+      ],
+    },
+  },
+  {
+    slug: "settlecore",
+    title: "SettleCore",
+    tagline:
+      "Early-stage payment operations and reconciliation backend built with C# and .NET 10.",
+    description:
+      "SettleCore is an actively evolving backend for payment lifecycle management, provider-reference uniqueness, status transitions, PostgreSQL persistence, and reconciliation-oriented workflows. The current implementation emphasizes domain invariants, EF Core migrations, unit and integration tests, PostgreSQL round trips, deterministic builds, warnings-as-errors, and GitHub Actions CI.",
+    category: "Open Source",
+    stack: [
+      "C#",
+      ".NET 10",
+      "ASP.NET Core",
+      "EF Core",
+      "PostgreSQL",
+      "Integration Testing",
+      "GitHub Actions",
+    ],
+    status: "In Development",
+    featured: false,
+    flagship: false,
+    thumbnail: "/images/projects/settlecore-cover.webp",
+    githubUrl: "https://github.com/Suthankan1/SettleCore",
+    builtAt: "2026-09",
+    stars: 0,
+    repoMeta: {
+      repo: "Suthankan1/SettleCore",
+      repoId: 1382784647,
+      repositoryDescription:
+        "Payment operations and reconciliation backend built with C# and .NET 10.",
+      languageComposition: [{ name: "C#", percent: 100 }],
+    },
+  },
+  {
     slug: "planora",
     title: "Planora",
     tagline: "Unified Agile sprint planning, Kanban workflow, and delivery tracking workspace.",
@@ -42,10 +152,10 @@ export const projects: Project[] = [
     stack: ["TypeScript", "Java", "Spring Boot", "Next.js", "Full Stack", "Agile"],
     status: "Live",
     featured: true,
-    flagship: true,
+    flagship: false,
     thumbnail: "/images/projects/planora-cover.webp",
     liveUrl: "https://planora-pma.netlify.app/",
-    githubUrl: undefined,
+    githubUrl: "https://github.com/axzellinnovations/project_management_app",
     builtAt: "2026-05",
     stars: 0,
     repoMeta: {

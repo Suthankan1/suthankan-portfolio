@@ -71,6 +71,10 @@ const languageColorMap: Record<string, string> = {
   TypeScript: "bg-sky-500",
   JavaScript: "bg-amber-400",
   Java: "bg-amber-700",
+  Go: "bg-cyan-500",
+  "C#": "bg-violet-500",
+  HCL: "bg-purple-500",
+  PLpgSQL: "bg-sky-700",
   Python: "bg-blue-500",
   Dart: "bg-teal-500",
   HTML: "bg-orange-500",
@@ -221,7 +225,7 @@ export function ProjectsPageContent() {
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-bg-secondary px-3.5 py-1.5">
             <Code2 className="h-3.5 w-3.5 text-text-muted" />
-            <span>Java · TypeScript · Python · Dart</span>
+            <span>Java · Go · C# · TypeScript</span>
           </div>
         </div>
       </section>

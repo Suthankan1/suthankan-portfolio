@@ -30,7 +30,7 @@ export const RESUME_TRACKS: Record<ResumeKey, ResumeTrack> = {
       "Next.js & React Native",
       "Testcontainers & Concurrency",
     ],
-    lastUpdated: "March 2026",
+    lastUpdated: "September 2026",
   },
   devops: {
     id: "devops",
@@ -49,7 +49,7 @@ export const RESUME_TRACKS: Record<ResumeKey, ResumeTrack> = {
       "Distributed Systems Reliability",
       "Security & Idempotency",
     ],
-    lastUpdated: "March 2026",
+    lastUpdated: "September 2026",
   },
 };
 
