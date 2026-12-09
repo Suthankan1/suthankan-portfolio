@@ -31,13 +31,10 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
-  const rateLimitResponse = await rateLimitRequest(request, "contact");
-
-  if (rateLimitResponse) {
-    return rateLimitResponse;
-  }
-
   try {
+    const rateLimitResponse = await rateLimitRequest(request, "contact");
+    if (rateLimitResponse) return rateLimitResponse;
+
     let data: unknown;
 
     try {

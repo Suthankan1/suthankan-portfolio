@@ -78,7 +78,7 @@ const socialLinks = [
   },
 ] as const;
 
-type SubmitState = "idle" | "submitting" | "success" | "error";
+type SubmitState = "idle" | "submitting" | "success" | "email-draft" | "error";
 
 type SocialIconComponent = (typeof socialLinks)[number]["icon"];
 
@@ -147,19 +147,21 @@ export function ContactPageContent() {
         body: JSON.stringify(values),
       });
 
-      const payload = (await response.json()) as {
+      const payload = (await response.json().catch(() => null)) as {
         success?: boolean;
         error?: string;
         fallback?: "mailto";
         mailtoUrl?: string;
-      };
+      } | null;
 
-      if (!response.ok || !payload.success) {
-        throw new Error(payload.error ?? "Unable to send your message right now.");
+      if (!response.ok || !payload?.success) {
+        throw new Error(payload?.error ?? "Unable to send your message right now.");
       }
 
       if (payload.fallback === "mailto" && payload.mailtoUrl) {
         window.location.assign(payload.mailtoUrl);
+        setSubmitState("email-draft");
+        return;
       }
 
       setSubmitState("success");
@@ -299,6 +301,12 @@ export function ContactPageContent() {
                       <span>Message sent! I&apos;ll reply within 24 hours.</span>
                     </div>
                   </motion.div>
+                ) : null}
+
+                {submitState === "email-draft" ? (
+                  <p role="status" className="text-sm text-text-primary">
+                    Finish sending the prepared message in your email app.
+                  </p>
                 ) : null}
 
                 {submitState === "error" ? (
