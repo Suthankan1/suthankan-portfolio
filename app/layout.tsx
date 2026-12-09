@@ -5,21 +5,20 @@ import { bodyFont, displayFont, monoFont } from "../lib/fonts";
 import { Navbar } from "../components/shared/Navbar";
 import { Footer } from "../components/shared/Footer";
 import { CommandPalette } from "../components/shared/CommandPalette";
-import { PageTransition } from "../components/shared/PageTransition";
-import { CursorGlow } from "../components/ui/CursorGlow";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/react";
+import { getCaseStudy } from "../lib/data/case-studies";
 import { projects } from "../lib/data/projects";
 import "../styles/globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://suthankan.dev"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.suthankan.tech"),
   title: {
     default: "Suthankan",
     template: "%s | Suthankan",
   },
   description:
-    "Suthankan's editorial portfolio for full-stack development, technical storytelling, and product engineering.",
+    "Selected software projects, engineering case studies, and technical writing by Suthankan.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
@@ -30,10 +29,10 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Suthankan",
     description:
-      "A premium editorial portfolio blending strong engineering, case studies, and personal depth.",
+      "Software projects, case studies, and technical writing by Suthankan.",
     siteName: "Suthankan",
     type: "website",
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://suthankan.dev",
+    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.suthankan.tech",
     images: [
       {
         url: `/og?${new URLSearchParams({
@@ -51,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Suthankan",
     description:
-      "A premium editorial portfolio blending strong engineering, case studies, and personal depth.",
+      "Software projects, case studies, and technical writing by Suthankan.",
     images: [
       `/og?${new URLSearchParams({
         title: "Suthankan",
@@ -87,6 +86,7 @@ export default function RootLayout({
     slug: project.slug,
     title: project.title,
     category: project.category,
+    href: getCaseStudy(project.slug) ? `/projects/${project.slug}` : `/projects?q=${encodeURIComponent(project.title)}`,
   }));
   const palettePosts = allPosts
     .filter((post) => post.published)
@@ -108,12 +108,9 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <Providers>
-          <CursorGlow />
           <Navbar />
           <CommandPalette projects={paletteProjects} posts={palettePosts} />
-          <div className="flex-1 pt-20">
-            <PageTransition>{children}</PageTransition>
-          </div>
+          <div id="content" tabIndex={-1} className="flex-1">{children}</div>
           <Footer />
         </Providers>
         <Analytics />

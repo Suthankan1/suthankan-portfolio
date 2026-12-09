@@ -153,8 +153,8 @@ export function AboutPageContent() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <main className="min-h-screen bg-bg-primary text-text-primary">
-      <SectionReveal className="relative overflow-hidden border-b border-border bg-[linear-gradient(120deg,color-mix(in_srgb,var(--accent-primary)_12%,var(--bg-secondary))_0%,var(--bg-primary)_45%,var(--bg-secondary)_100%)]">
+    <main className="editorial-page min-h-screen bg-bg-primary text-text-primary">
+      <SectionReveal className="relative overflow-hidden border-b border-border bg-bg-primary">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-20 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:px-12 lg:py-28">
           <div className="space-y-6">
             <p className="type-accent-label text-accent-primary">ABOUT</p>

@@ -3,7 +3,7 @@ import { allPosts } from "contentlayer/generated";
 import { projects } from "../lib/data/projects";
 import { getCaseStudy } from "../lib/data/case-studies";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suthankan.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.suthankan.tech";
 
 const staticPages = [
   "",

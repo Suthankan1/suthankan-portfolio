@@ -259,7 +259,7 @@ function FaqAccordion() {
 
 export function ServicesPageContent() {
   return (
-    <main className="bg-bg-primary text-text-primary">
+    <main className="editorial-page bg-bg-primary text-text-primary">
       <SectionReveal className="mx-auto w-full max-w-7xl px-6 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:items-end">
           <div>

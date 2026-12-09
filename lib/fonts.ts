@@ -1,23 +1,21 @@
-import { Geist_Mono, Inter, Syne } from "next/font/google";
+import { Baskervville, Geist_Mono, Source_Sans_3 } from "next/font/google";
 
-export const bodyFont = Inter({
-  variable: "--font-body",
+export const bodyFont = Source_Sans_3({
+  variable: "--portfolio-body",
   subsets: ["latin"],
-  weight: ["400", "600"],
   display: "swap",
-  preload: false,
 });
 
-export const displayFont = Syne({
-  variable: "--font-display",
+export const displayFont = Baskervville({
+  variable: "--portfolio-display",
   subsets: ["latin"],
-  weight: ["700"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
-  preload: false,
 });
 
 export const monoFont = Geist_Mono({
-  variable: "--font-mono",
+  variable: "--portfolio-mono",
   subsets: ["latin"],
   display: "swap",
   preload: false,

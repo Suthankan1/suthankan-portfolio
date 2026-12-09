@@ -45,7 +45,7 @@ function ProjectRowSkeleton({ isFirst = false }: { isFirst?: boolean }) {
 
 export default function ProjectsLoading() {
   return (
-    <main className="min-h-screen bg-bg-primary text-text-primary">
+    <main className="editorial-page min-h-screen bg-bg-primary text-text-primary">
       {/* Header Skeleton */}
       <section className="mx-auto w-full max-w-7xl px-5 pt-16 pb-8 sm:px-8 lg:px-12 lg:pt-24 lg:pb-12">
         <SkeletonBlock className="h-4 w-44 rounded-full" />

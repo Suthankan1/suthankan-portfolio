@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://suthankan.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.suthankan.tech";
 
 type SiteMetadataOptions = {
   title: string;

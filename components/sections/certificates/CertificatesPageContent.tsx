@@ -130,7 +130,7 @@ export function CertificatesPageContent() {
   }
 
   return (
-    <main className="bg-bg-primary">
+    <main className="editorial-page bg-bg-primary">
       <section className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
@@ -176,6 +176,7 @@ export function CertificatesPageContent() {
                 key={category}
                 type="button"
                 onClick={() => toggleCategory(category)}
+                aria-pressed={selectedCategories.includes(category)}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
                   selectedCategories.includes(category)
@@ -207,6 +208,7 @@ export function CertificatesPageContent() {
                 key={option}
                 type="button"
                 onClick={() => setSortBy(option)}
+                aria-pressed={sortBy === option}
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
                   sortBy === option
@@ -222,6 +224,7 @@ export function CertificatesPageContent() {
       </section>
 
       <section className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <p role="status" className="mb-4 text-text-muted">{visibleCertificates.length} credentials</p>
         {visibleCertificates.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visibleCertificates.map((certificate, index) => (

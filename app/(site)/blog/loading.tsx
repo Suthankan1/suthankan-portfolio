@@ -21,7 +21,7 @@ function BlogCardSkeleton() {
 
 export default function BlogLoading() {
   return (
-    <main className="min-h-screen bg-bg-primary px-6 py-12 text-text-primary sm:px-8 lg:px-12">
+    <main className="editorial-page min-h-screen bg-bg-primary px-6 py-12 text-text-primary sm:px-8 lg:px-12">
       <div className="mx-auto w-full max-w-7xl space-y-10">
         <section className="overflow-hidden rounded-xl border border-border bg-bg-secondary">
           <SkeletonBlock className="h-[26rem] w-full rounded-none" />

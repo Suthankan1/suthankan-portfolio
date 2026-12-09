@@ -8,13 +8,13 @@ const size = {
 };
 
 const colors = {
-  background: "#0D0D0D",
-  surface: "#1A1A1A",
-  text: "#F0F0F0",
-  muted: "#B0B0B0",
-  accent: "#8B85FF",
-  secondary: "#B9FF66",
-  border: "#2A2A2A",
+  background: "#F7F3EB",
+  surface: "#F0E9DE",
+  text: "#25221E",
+  muted: "#655C52",
+  accent: "#9B3626",
+  secondary: "#72522F",
+  border: "#D1C4B3",
 };
 
 type OgType = "blog" | "project" | "default";
@@ -39,9 +39,9 @@ function Tag({ children, tone = "primary" }: { children: string; tone?: "primary
         display: "flex",
         alignItems: "center",
         border: `1px solid ${tone === "secondary" ? colors.secondary : colors.accent}`,
-        borderRadius: 999,
+        borderRadius: 2,
         color: tone === "secondary" ? colors.secondary : colors.text,
-        background: tone === "secondary" ? "rgba(185,255,102,0.12)" : "rgba(139,133,255,0.16)",
+        background: tone === "secondary" ? "#F0E9DE" : "#F7F3EB",
         padding: "10px 18px",
         fontSize: 24,
         fontWeight: 700,
@@ -74,29 +74,7 @@ function Shell({ children, type }: { children: React.ReactNode; type: OgType }) 
           top: 0,
           width: "100%",
           height: 18,
-          background: `linear-gradient(90deg, ${colors.accent}, ${colors.secondary})`,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          right: -150,
-          top: -210,
-          width: 520,
-          height: 520,
-          borderRadius: 260,
-          background: "rgba(139,133,255,0.18)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: -120,
-          bottom: -170,
-          width: 410,
-          height: 410,
-          borderRadius: 205,
-          background: "rgba(185,255,102,0.12)",
+          background: colors.accent,
         }}
       />
       <div
@@ -107,8 +85,8 @@ function Shell({ children, type }: { children: React.ReactNode; type: OgType }) 
           flexDirection: "column",
           justifyContent: "space-between",
           border: `1px solid ${colors.border}`,
-          borderRadius: 34,
-          background: "rgba(26,26,26,0.82)",
+          borderRadius: 2,
+          background: "#F7F3EB",
           padding: "48px 56px",
         }}
       >
@@ -120,7 +98,7 @@ function Shell({ children, type }: { children: React.ReactNode; type: OgType }) 
                 width: 44,
                 height: 44,
                 borderRadius: 22,
-                background: `linear-gradient(135deg, ${colors.accent}, ${colors.secondary})`,
+                background: colors.accent,
               }}
             />
             <div style={{ display: "flex", flexDirection: "column" }}>
@@ -142,8 +120,8 @@ function Shell({ children, type }: { children: React.ReactNode; type: OgType }) 
             fontSize: 22,
           }}
         >
-          <div>Premium editorial portfolio</div>
-          <div>suthankan.dev</div>
+          <div>Software projects & writing</div>
+          <div>www.suthankan.tech</div>
         </div>
       </div>
     </div>

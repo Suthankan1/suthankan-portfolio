@@ -67,10 +67,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.suthankan.dev"
+          "value": "suthankan.tech"
         }
       ],
-      "destination": "https://suthankan.dev/:path*",
+      "destination": "https://www.suthankan.tech/:path*",
       "permanent": true
     }
   ]

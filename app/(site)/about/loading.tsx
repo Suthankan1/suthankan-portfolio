@@ -4,7 +4,7 @@ function SkeletonBlock({ className }: { className: string }) {
 
 export default function AboutLoading() {
   return (
-    <main className="min-h-screen bg-bg-primary px-6 py-12 text-text-primary sm:px-8 lg:px-12">
+    <main className="editorial-page min-h-screen bg-bg-primary px-6 py-12 text-text-primary sm:px-8 lg:px-12">
       <div className="mx-auto w-full max-w-7xl space-y-14">
         <section className="grid gap-10 lg:grid-cols-[1fr_0.72fr] lg:items-center">
           <div className="space-y-6">

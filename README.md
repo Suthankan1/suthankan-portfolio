@@ -81,7 +81,7 @@ This project is configured for Vercel through `vercel.json`.
 
 - Build command: `npm run build`
 - Preferred function region: `sin1` for low-latency access from Sri Lanka and South Asia
-- `www.suthankan.dev` redirects permanently to `suthankan.dev`
+- Canonical production URL is `https://www.suthankan.tech`
 - Static assets are cached for one year
 - HTML/page responses are marked `no-cache`
 - Security headers are set in both `next.config.ts` and `vercel.json`

@@ -35,6 +35,49 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "planora",
+    role: "Project contributor",
+    timeline: "May 2026",
+    teamSize: "Project team",
+    overview: [
+      "Planora is a full-stack project management workspace that brings backlog grooming, sprint boards, and delivery tracking together.",
+      "Teams can move between portfolio spaces, review burndown and velocity, and receive real-time alerts from the same workspace.",
+    ],
+    problem:
+      "Planning a sprint, moving tasks through a board, and reviewing delivery all require different views of the same work. Planora brings these views together so users can follow a task from the backlog through the sprint.",
+    architecture: {
+      description:
+        "The TypeScript and Next.js frontend presents planning and reporting views. A Java Spring Boot service layer supports the application.",
+      diagram: `flowchart LR
+    User[Team member] --> UI[Next.js workspace]
+    UI --> Service[Spring Boot service]
+    UI --- Backlog[Backlog]
+    UI --- Board[Sprint board]
+    UI --- Reports[Delivery reports]`,
+      stackBreakdown: [
+        { layer: "Frontend", technology: "Next.js + TypeScript", purpose: "Sprint planning, boards, and delivery views" },
+        { layer: "Service", technology: "Java + Spring Boot", purpose: "Application service layer" },
+      ],
+    },
+    features: [
+      {
+        src: "/images/projects/planora-cover.webp",
+        alt: "Planora project preview",
+        caption: "Planora brings sprint planning, a Kanban board, and delivery tracking into one workspace.",
+      },
+    ],
+    challenges: [
+      {
+        title: "Bring sprint planning and delivery tracking together",
+        context: "A team needs to groom the backlog, move tasks through the sprint, and review what was delivered.",
+        solution: "The workspace combines backlog grooming, interactive boards, and burndown and velocity reporting, with separate spaces for portfolio-level organization.",
+      },
+    ],
+    lessons: [
+      "The workflow needs to support how teams plan, work through a sprint, and review delivery across different views.",
+    ],
+  },
+  {
     slug: "nexaflow",
     role: "Sole Designer & Full-Stack Engineer",
     timeline: "Oct 2024 – Nov 2024 (6 weeks)",

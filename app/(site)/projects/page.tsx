@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ProjectsPageContent } from "../../../components/sections/projects/ProjectsPageContent";
 import { createSiteMetadata } from "../../../lib/seo";
@@ -10,5 +11,7 @@ export const metadata: Metadata = createSiteMetadata({
 });
 
 export default function ProjectsPage() {
-  return <ProjectsPageContent />;
+  return <Suspense fallback={<p className="paper-width py-12" role="status">Loading projects…</p>}>
+    <ProjectsPageContent />
+  </Suspense>;
 }

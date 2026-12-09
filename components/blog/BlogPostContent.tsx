@@ -3,11 +3,9 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { NewsletterForm } from "../shared/NewsletterForm";
+import { motion, useScroll } from "framer-motion";
 import { Copy, Mail, MessageSquare, Share2, X } from "lucide-react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { GithubIcon } from "../icons/GithubIcon";
 import { LinkedinIcon } from "../icons/LinkedinIcon";
 import { CodeBlock } from "./MDXComponents";
@@ -269,65 +267,12 @@ function AuthorBioCard() {
   );
 }
 
-const newsletterSchema = z.object({
-  email: z.string().trim().email(),
-});
-
-type NewsletterFields = z.infer<typeof newsletterSchema>;
-
 function NewsletterCta() {
-  const [submitted, setSubmitted] = useState(false);
-  const {
-    formState: { errors },
-    handleSubmit,
-    register,
-  } = useForm<NewsletterFields>({
-    resolver: zodResolver(newsletterSchema),
-  });
-
-  function onSubmit() {
-    setSubmitted(true);
-  }
-
   return (
-    <section className="mt-12 border-y border-border bg-bg-secondary px-5 py-10 sm:px-8">
-      <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">Newsletter</p>
-          <h2 className="mt-2 font-display text-4xl font-semibold tracking-[-0.04em]">
-            Enjoyed this? Subscribe for more.
-          </h2>
-          <p className="mt-3 max-w-2xl leading-relaxed text-text-secondary">
-            Occasional notes on full-stack craft, polished interfaces, and building a portfolio with real signal.
-          </p>
-        </div>
-        <form className="flex w-full max-w-md flex-col gap-3" onSubmit={handleSubmit(onSubmit)}>
-          <div className="flex flex-col gap-3 sm:flex-row">
-          <label className="sr-only" htmlFor="newsletter-email">
-            Email address
-          </label>
-          <input
-            id="newsletter-email"
-            type="email"
-            placeholder="you@example.com"
-            {...register("email")}
-            className="h-12 min-w-0 flex-1 rounded-full border border-border bg-bg-primary px-4 text-sm outline-none transition-colors placeholder:text-text-muted focus:border-[var(--accent-primary)]"
-          />
-          <button
-            type="submit"
-            className="h-12 rounded-full bg-[var(--accent-primary)] px-5 text-sm font-semibold text-[var(--bg-primary)]"
-          >
-            Subscribe
-          </button>
-          </div>
-          {errors.email ? (
-            <p className="text-sm text-text-muted">{errors.email.message}</p>
-          ) : null}
-          {submitted ? (
-            <p className="text-sm font-medium text-text-primary">You are on the early list. Proper backend wiring comes next.</p>
-          ) : null}
-        </form>
-      </div>
+    <section className="newsletter-sheet" aria-labelledby="article-newsletter">
+      <h2 id="article-newsletter">Notes by email</h2>
+      <p>Get new writing and project notes in your inbox.</p>
+      <NewsletterForm />
     </section>
   );
 }
@@ -681,56 +626,26 @@ function MarkdownBody({ raw }: { raw: string }) {
 }
 
 export function BlogPostContent({ post, relatedPosts, toc }: BlogPostContentProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <main className="bg-bg-primary">
+    <main className="editorial-page bg-bg-primary">
       <ReadingProgressBar />
       <article>
-        <header className="mx-auto w-full max-w-5xl px-5 pb-10 pt-10 text-center sm:px-6 lg:px-8 lg:pt-16">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-            animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-          >
-            <div className="relative mx-auto mb-8 aspect-[16/10] max-w-[700px] overflow-hidden rounded-[var(--radius-md)] border border-border bg-bg-tertiary shadow-[var(--shadow-lg)]">
-              <Image
-                src={post.coverImage}
-                alt=""
-                fill
-                priority
-                sizes="(min-width: 768px) 700px, 100vw"
-                className="object-cover"
-                placeholder="blur"
-                blurDataURL={BLUR_DATA_URL}
-              />
+        <header className="paper-width article-header">
+          <Link href="/blog" className="paper-link"><span aria-hidden="true">←</span> All writing</Link>
+          <p className="paper-label">{post.category}</p>
+          <h1>{post.title}</h1>
+          <p className="case-deck">{post.excerpt}</p>
+          <div className="article-byline">
+            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            <span>{post.readingTime} min read</span>
+            <span>By Suthankan</span>
+            <ViewCounter slug={post.slug} />
+          </div>
+          {post.coverImage && (
+            <div className="work-image article-cover">
+              <Image src={post.coverImage} alt="" fill sizes="(min-width: 900px) 820px, 90vw" />
             </div>
-            <div className="flex justify-center">
-              <span className="rounded-full border border-[color-mix(in_srgb,var(--accent-primary)_34%,var(--border))] bg-[color-mix(in_srgb,var(--accent-primary)_10%,transparent)] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
-                {post.category}
-              </span>
-            </div>
-            <h1 className="mx-auto mt-6 max-w-4xl font-display text-[clamp(3rem,8vw,6.8rem)] font-semibold leading-[0.88] tracking-[-0.05em]">
-              {post.title}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl">
-              {post.excerpt}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-sm font-medium text-text-muted">
-              <span>{formatPostDate(post.date)}</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--accent-primary)]" />
-              <span>{post.readingTime} min read</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--accent-primary)]" />
-              <span>By Suthankan</span>
-            </div>
-            <div className="mt-7 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <LikeButton slug={post.slug} />
-                <ViewCounter slug={post.slug} />
-              </div>
-              <ShareButtons title={post.title} />
-            </div>
-          </motion.div>
+          )}
         </header>
 
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-[220px_minmax(0,760px)_160px] lg:px-8">
@@ -738,6 +653,10 @@ export function BlogPostContent({ post, relatedPosts, toc }: BlogPostContentProp
           <div className="min-w-0">
             <TableOfContents mode="mobile" toc={toc} />
             <MarkdownBody raw={post.bodyRaw} />
+            <div className="article-actions">
+              <LikeButton slug={post.slug} />
+              <ShareButtons title={post.title} />
+            </div>
             <AuthorBioCard />
             <NewsletterCta />
             <GiscusComments />

@@ -3,7 +3,6 @@
 import type { ComponentType, KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Fuse from "fuse.js";
 import {
   Award,
@@ -32,6 +31,7 @@ export type CommandPaletteProject = {
   slug: string;
   title: string;
   category: string;
+  href: string;
 };
 
 export type CommandPalettePost = {
@@ -86,7 +86,7 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const prefersReducedMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -176,7 +176,7 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
       type: "link",
       label: project.title,
       description: project.category,
-      href: `/projects/${project.slug}`,
+      href: project.href,
       rightLabel: project.category,
       keywords: ["project", "case study", project.category],
       Icon: BriefcaseBusiness,
@@ -309,17 +309,13 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
   }, []);
 
   useEffect(() => {
-    if (!isOpen) {
-      return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      inputRef.current?.focus();
     }
-
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.setTimeout(() => inputRef.current?.focus(), 0);
-
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
+    if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
   useEffect(() => {
@@ -364,32 +360,14 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
   }
 
   return (
-    <AnimatePresence>
-      {isOpen ? (
-        <motion.div
-          className="fixed inset-0 z-[90] flex min-h-screen items-start justify-center px-4 pt-24 sm:px-6 sm:pt-28"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.18 }}
-        >
-          <button
-            type="button"
-            aria-label="Close command palette"
-            className="absolute inset-0 cursor-default bg-black/60 backdrop-blur-md"
-            onClick={closePalette}
-          />
-
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command palette"
-            className="relative w-full max-w-[600px] overflow-hidden rounded-xl border border-border bg-bg-primary shadow-[var(--shadow-lg)]"
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.97, y: 8 }}
-            transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22 }}
-          >
+    <dialog ref={dialogRef} className="paper-dialog search-dialog" aria-label="Search site"
+      onClose={closePalette} onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) closePalette();
+        }
+      }}>
             <div className="flex items-center gap-3 border-b border-border px-4 py-4">
               <Search className="h-5 w-5 text-accent-primary" aria-hidden="true" />
               <input
@@ -399,14 +377,12 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
                 onKeyDown={handleInputKeyDown}
                 placeholder="Search pages, projects, writing, and actions..."
                 className="min-w-0 flex-1 bg-transparent text-base text-text-primary outline-none placeholder:text-text-muted"
-                aria-label="Search command palette"
+                aria-label="Search pages, projects, and writing"
               />
-              <kbd className="hidden rounded-full border border-border bg-bg-secondary px-2 py-1 text-[11px] font-semibold text-text-muted sm:inline-flex">
-                ESC
-              </kbd>
+              <button type="button" className="paper-link" onClick={closePalette}>Close</button>
             </div>
 
-            <div className="max-h-[62vh] overflow-y-auto px-2 py-3">
+            <div className="max-h-[62dvh] overflow-y-auto px-2 py-3">
               {visibleItems.length > 0 ? (
                 groupedItems.map((section) => (
                   <div key={section.group} className="pb-3 last:pb-0">
@@ -420,22 +396,18 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
                         const Icon = item.Icon;
 
                         return (
-                          <motion.button
+                          <button
                             key={item.id}
                             type="button"
                             onClick={() => void selectItem(item)}
                             onMouseEnter={() => setSelectedIndex(flatIndex)}
+                            onFocus={() => setSelectedIndex(flatIndex)}
                             className={cn(
                               "group flex w-full items-center gap-3 rounded-[var(--radius-md)] px-3 py-3 text-left transition-colors",
                               isSelected
                                 ? "bg-[color-mix(in_srgb,var(--accent-primary)_12%,transparent)] text-text-primary"
                                 : "text-text-secondary hover:bg-bg-secondary hover:text-text-primary",
                             )}
-                            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={
-                              prefersReducedMotion ? { duration: 0 } : { duration: 0.18, delay: Math.min(flatIndex, 8) * 0.025 }
-                            }
                           >
                             <span
                               className={cn(
@@ -456,7 +428,7 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
                                 {item.rightLabel}
                               </span>
                             ) : null}
-                          </motion.button>
+                          </button>
                         );
                       })}
                     </div>
@@ -480,9 +452,6 @@ export function CommandPalette({ projects, posts }: CommandPaletteProps) {
               </span>
               <span>Enter to open</span>
             </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+    </dialog>
   );
 }

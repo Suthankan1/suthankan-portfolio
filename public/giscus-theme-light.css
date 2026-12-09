@@ -1,73 +1,73 @@
-/* Portfolio light theme for Giscus — accent #6c63ff */
+/* Portfolio light theme for Giscus — accent #9b3626 */
 :root {
-  --color-canvas-default: #ffffff;
-  --color-canvas-subtle: #f7f7f5;
+  --color-canvas-default: #f7f3eb;
+  --color-canvas-subtle: #f0e9de;
   --color-canvas-inset: #efefed;
-  --color-canvas-overlay: #ffffff;
+  --color-canvas-overlay: #f7f3eb;
 
-  --color-fg-default: #0a0a0a;
+  --color-fg-default: #25221e;
   --color-fg-muted: #3d3d3d;
   --color-fg-subtle: #888888;
-  --color-fg-on-emphasis: #ffffff;
+  --color-fg-on-emphasis: #f7f3eb;
 
-  --color-border-default: #e5e5e5;
+  --color-border-default: #d1c4b3;
   --color-border-muted: rgba(229, 229, 229, 0.8);
   --color-border-subtle: rgba(229, 229, 229, 0.5);
 
   --color-neutral-muted: rgba(175, 175, 175, 0.2);
   --color-neutral-subtle: rgba(175, 175, 175, 0.1);
 
-  --color-accent-fg: #6c63ff;
-  --color-accent-emphasis: #6c63ff;
+  --color-accent-fg: #9b3626;
+  --color-accent-emphasis: #9b3626;
   --color-accent-subtle: rgba(108, 99, 255, 0.1);
   --color-accent-muted: rgba(108, 99, 255, 0.3);
 
-  --color-btn-bg: #f7f7f5;
-  --color-btn-text: #0a0a0a;
+  --color-btn-bg: #f0e9de;
+  --color-btn-text: #25221e;
   --color-btn-border: rgba(0, 0, 0, 0.1);
   --color-btn-hover-bg: #efefed;
   --color-btn-hover-border: rgba(108, 99, 255, 0.4);
   --color-btn-active-bg: #e8e8e6;
-  --color-btn-disabled-bg: #f7f7f5;
+  --color-btn-disabled-bg: #f0e9de;
   --color-btn-disabled-text: rgba(10, 10, 10, 0.35);
   --color-btn-disabled-border: rgba(0, 0, 0, 0.05);
 
-  --color-btn-primary-bg: #6c63ff;
-  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #9b3626;
+  --color-btn-primary-text: #f7f3eb;
   --color-btn-primary-border: transparent;
-  --color-btn-primary-hover-bg: #5b52ee;
+  --color-btn-primary-hover-bg: #7a291d;
   --color-btn-primary-hover-border: transparent;
   --color-btn-primary-disabled-bg: rgba(108, 99, 255, 0.4);
   --color-btn-primary-disabled-text: rgba(255, 255, 255, 0.7);
 
-  --color-btn-outline-bg: #ffffff;
-  --color-btn-outline-text: #6c63ff;
+  --color-btn-outline-bg: #f7f3eb;
+  --color-btn-outline-text: #9b3626;
   --color-btn-outline-border: rgba(108, 99, 255, 0.35);
   --color-btn-outline-hover-bg: rgba(108, 99, 255, 0.06);
-  --color-btn-outline-hover-text: #6c63ff;
+  --color-btn-outline-hover-text: #9b3626;
   --color-btn-outline-hover-border: rgba(108, 99, 255, 0.55);
 
-  --color-input-bg: #ffffff;
-  --color-input-contrast-bg: #f7f7f5;
+  --color-input-bg: #f7f3eb;
+  --color-input-contrast-bg: #f0e9de;
   --color-input-disabled-bg: rgba(239, 239, 237, 0.6);
-  --color-input-border: #e5e5e5;
+  --color-input-border: #d1c4b3;
 
-  --color-header-bg: #f7f7f5;
-  --color-header-text: #0a0a0a;
-  --color-header-divider: #e5e5e5;
-  --color-header-logo: #6c63ff;
+  --color-header-bg: #f0e9de;
+  --color-header-text: #25221e;
+  --color-header-divider: #d1c4b3;
+  --color-header-logo: #9b3626;
 
   --color-avatar-bg: #efefed;
 
   --color-reactions-button-not-reacted-text: #888888;
   --color-reactions-button-reacted-bg: rgba(108, 99, 255, 0.1);
-  --color-reactions-button-reacted-text: #6c63ff;
+  --color-reactions-button-reacted-text: #9b3626;
   --color-reactions-button-reacted-border: rgba(108, 99, 255, 0.3);
 
   --color-prettylights-syntax-comment: #888888;
-  --color-prettylights-syntax-constant: #6c63ff;
-  --color-prettylights-syntax-entity: #6c63ff;
-  --color-prettylights-syntax-storage-modifier-import: #0a0a0a;
+  --color-prettylights-syntax-constant: #9b3626;
+  --color-prettylights-syntax-entity: #9b3626;
+  --color-prettylights-syntax-storage-modifier-import: #25221e;
   --color-prettylights-syntax-entity-tag: #0550ae;
   --color-prettylights-syntax-keyword: #cf222e;
   --color-prettylights-syntax-string: #0a3069;
@@ -90,7 +90,7 @@
   --color-prettylights-syntax-markup-changed-bg: #ffd8b5;
   --color-prettylights-syntax-markup-ignored-text: #eaeef2;
   --color-prettylights-syntax-markup-ignored-bg: #0550ae;
-  --color-prettylights-syntax-meta-diff-range: #6c63ff;
+  --color-prettylights-syntax-meta-diff-range: #9b3626;
   --color-prettylights-syntax-brackethighlighter-angle: #57606a;
   --color-prettylights-syntax-sublimelinter-gutter-mark: #8c959f;
   --color-prettylights-syntax-constant-other-reference-link: #0a3069;
@@ -101,7 +101,7 @@ body {
   font-size: 14px;
   line-height: 1.65;
   background: transparent;
-  color: #0a0a0a;
+  color: #25221e;
 }
 
 .Box { border-radius: 12px !important; }
@@ -118,13 +118,13 @@ body {
 .btn:hover:not(:disabled) { transform: translateY(-1px); }
 
 .btn-primary {
-  background: #6c63ff !important;
+  background: #9b3626 !important;
   border-color: transparent !important;
-  color: #ffffff !important;
+  color: #f7f3eb !important;
   box-shadow: 0 2px 8px rgba(108, 99, 255, 0.28) !important;
 }
 .btn-primary:hover:not(:disabled) {
-  background: #5b52ee !important;
+  background: #7a291d !important;
   box-shadow: 0 4px 14px rgba(108, 99, 255, 0.38) !important;
 }
 
@@ -132,14 +132,14 @@ input[type="text"],
 textarea,
 .form-control {
   border-radius: 10px !important;
-  border-color: #e5e5e5 !important;
-  background: #ffffff !important;
+  border-color: #d1c4b3 !important;
+  background: #f7f3eb !important;
   transition: border-color 0.15s, box-shadow 0.15s !important;
 }
 input[type="text"]:focus,
 textarea:focus,
 .form-control:focus {
-  border-color: #6c63ff !important;
+  border-color: #9b3626 !important;
   box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.12) !important;
   outline: none !important;
 }
@@ -150,5 +150,5 @@ button.reaction-summary-item {
   transition: background 0.15s, border-color 0.15s !important;
 }
 
-a { color: #6c63ff; }
+a { color: #9b3626; }
 a:hover { text-decoration-color: rgba(108, 99, 255, 0.4); }

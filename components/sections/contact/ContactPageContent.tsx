@@ -94,12 +94,12 @@ function SocialIcon({ icon: Icon }: { icon: SocialIconComponent }) {
   return <Icon className="h-4 w-4 shrink-0" />;
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) {
     return null;
   }
 
-  return <p className="text-xs leading-5 text-[color-mix(in_srgb,var(--accent-primary)_78%,var(--text-primary))]">{message}</p>;
+  return <p id={id} className="text-xs leading-5 text-[color-mix(in_srgb,var(--accent-primary)_78%,var(--text-primary))]">{message}</p>;
 }
 
 export function ContactPageContent() {
@@ -171,15 +171,7 @@ export function ContactPageContent() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-bg-primary text-text-primary">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-136 bg-[radial-gradient(circle_at_top_left,color-mix(in_srgb,var(--accent-primary)_16%,transparent),transparent_34%),radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--accent-secondary)_10%,transparent),transparent_30%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-104 -z-10 h-px bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--border)_88%,transparent),transparent)]"
-      />
+    <main className="editorial-page relative min-h-screen overflow-hidden bg-bg-primary text-text-primary">
 
       <section className="mx-auto w-full max-w-7xl px-6 pt-16 pb-10 sm:px-8 lg:px-12 lg:pt-24 lg:pb-14">
         <motion.div {...cardMotionProps}>
@@ -199,6 +191,7 @@ export function ContactPageContent() {
           <p className="mt-6 max-w-3xl text-balance text-lg leading-8 text-text-secondary sm:text-xl">
             Whether it&apos;s a job, a project, or just a hello — my inbox is always open.
           </p>
+          <a className="paper-link lg:hidden" href={`mailto:${emailAddress}`}>Email me directly</a>
         </motion.div>
       </section>
 
@@ -226,13 +219,15 @@ export function ContactPageContent() {
                   </label>
                   <input
                     id="name"
+                  aria-invalid={Boolean(form.formState.errors.name)}
+                  aria-describedby={form.formState.errors.name ? "name-error" : undefined}
                     type="text"
                     autoComplete="name"
                     placeholder="Your name"
                     className={fieldClassName}
                     {...form.register("name")}
                   />
-                  <FieldError message={form.formState.errors.name?.message} />
+                  <FieldError id="name-error" message={form.formState.errors.name?.message} />
                 </div>
 
                 <div className="space-y-2.5">
@@ -241,13 +236,15 @@ export function ContactPageContent() {
                   </label>
                   <input
                     id="email"
+                  aria-invalid={Boolean(form.formState.errors.email)}
+                  aria-describedby={form.formState.errors.email ? "email-error" : undefined}
                     type="email"
                     autoComplete="email"
                     placeholder="you@example.com"
                     className={fieldClassName}
                     {...form.register("email")}
                   />
-                  <FieldError message={form.formState.errors.email?.message} />
+                  <FieldError id="email-error" message={form.formState.errors.email?.message} />
                 </div>
               </div>
 
@@ -255,7 +252,7 @@ export function ContactPageContent() {
                 <label htmlFor="subject" className="text-sm font-medium text-text-primary">
                   Subject
                 </label>
-                <select id="subject" className={fieldClassName} defaultValue="" {...form.register("subject")}>
+                <select id="subject" aria-invalid={Boolean(form.formState.errors.subject)} aria-describedby={form.formState.errors.subject ? "subject-error" : undefined} className={fieldClassName} defaultValue="" {...form.register("subject")}>
                   <option value="" disabled>
                     Select a subject
                   </option>
@@ -265,7 +262,7 @@ export function ContactPageContent() {
                     </option>
                   ))}
                 </select>
-                <FieldError message={form.formState.errors.subject?.message} />
+                <FieldError id="subject-error" message={form.formState.errors.subject?.message} />
               </div>
 
               <div className="space-y-2.5">
@@ -274,12 +271,14 @@ export function ContactPageContent() {
                 </label>
                 <textarea
                   id="message"
+                  aria-invalid={Boolean(form.formState.errors.message)}
+                  aria-describedby={form.formState.errors.message ? "message-error" : undefined}
                   rows={8}
                   placeholder="Share the context, scope, and what success looks like."
                   className={cn(fieldClassName, "min-h-44 resize-y py-3")}
                   {...form.register("message")}
                 />
-                <FieldError message={form.formState.errors.message?.message} />
+                <FieldError id="message-error" message={form.formState.errors.message?.message} />
               </div>
 
               <div className="sr-only" aria-hidden="true">
@@ -293,7 +292,7 @@ export function ContactPageContent() {
                     {...submitMotionProps}
                     className="rounded-md border border-[color-mix(in_srgb,var(--accent-secondary)_42%,var(--border))] bg-[color-mix(in_srgb,var(--accent-secondary)_12%,transparent)] px-4 py-4"
                   >
-                    <div className="flex items-center gap-3 text-sm font-medium text-text-primary">
+                    <div role="status" className="flex items-center gap-3 text-sm font-medium text-text-primary">
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--accent-secondary)_20%,transparent)] text-accent-secondary">
                         <CheckCircle2 className="h-4 w-4" />
                       </span>
@@ -309,7 +308,7 @@ export function ContactPageContent() {
                   >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <p className="text-sm font-medium text-text-primary">{submitError}</p>
+                        <p role="alert" className="text-sm font-medium text-text-primary">{submitError}</p>
                         <p className="mt-1 text-xs text-text-secondary">You can retry with the same message.</p>
                       </div>
                       <button
@@ -330,14 +329,14 @@ export function ContactPageContent() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-text-muted">No CAPTCHA. Just a clean message and a real reply.</p>
+
                 <Button
                   type="submit"
                   size="lg"
                   isLoading={submitState === "submitting"}
                   className="w-full sm:w-auto"
                 >
-                  Send Message
+                  {submitState === "submitting" ? "Sending…" : "Send message"}
                 </Button>
               </div>
             </form>
@@ -456,7 +455,7 @@ export function ContactPageContent() {
               className="border-[color-mix(in_srgb,var(--accent-secondary)_44%,var(--border))] bg-[color-mix(in_srgb,var(--accent-secondary)_11%,transparent)] p-5"
               variant="featured"
             >
-              <div className="flex items-center gap-3 text-sm font-medium text-text-primary">
+              <div role="status" className="flex items-center gap-3 text-sm font-medium text-text-primary">
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-secondary">
                   <span className="absolute inset-0 rounded-full bg-accent-secondary opacity-60 motion-safe:animate-ping" />
                 </span>
